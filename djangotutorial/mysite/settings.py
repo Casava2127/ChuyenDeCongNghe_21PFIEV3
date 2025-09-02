@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # Thêm debug toolbar
     "debug_toolbar",
+     "viewLayer", 
 ]
 
 MIDDLEWARE = [
