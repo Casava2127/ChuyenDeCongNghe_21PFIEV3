@@ -4,8 +4,10 @@ from django.shortcuts import get_object_or_404
 from .models import Book
 from django.shortcuts import render
 from django.shortcuts import redirect
+from django.views.generic import TemplateView
 
-
+import asyncio
+from django.views import View
 
 def special_case_2003(request):
     return HttpResponse("This is a special case for 2003!")
@@ -85,3 +87,25 @@ def external_redirect(request):
 def book_detail(request, book_id):
     book = get_object_or_404(Book, pk=book_id)
     return HttpResponse(f"Book title: {book.title}")
+
+
+class AboutView(TemplateView):
+    template_name = "about.html"
+
+class SimpleHeadView(View):
+    def get(self, request, *args, **kwargs):
+        return HttpResponse("Trang GET: Nội dung bình thường.")
+
+    def head(self, request, *args, **kwargs):
+        response = HttpResponse()
+        response["Last-Modified"] = datetime.datetime.now().strftime(
+            "%a, %d %b %Y %H:%M:%S GMT"
+        )
+        return response
+    
+class AsyncView(View):
+    async def get(self, request, *args, **kwargs):
+        await asyncio.sleep(1)  # giả lập xử lý lâu
+        return HttpResponse("Xin chào async world!")
+def async_page(request):
+    return HttpResponse("This is the async page inside viewLayer app!")

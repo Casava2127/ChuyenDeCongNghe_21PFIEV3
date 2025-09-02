@@ -1,5 +1,8 @@
 from django.urls import path
 from . import views
+from django.views.generic import TemplateView
+from .views import async_page
+
 
 urlpatterns = [
     # ví dụ đặc biệt cho 2003
@@ -27,5 +30,8 @@ urlpatterns = [
     path("old/", views.old_page, name="old"),
     path("django/", views.external_redirect, name="external"),
     path("book/<int:book_id>/", views.book_detail, name="book_detail"),
+
+    path("about/", TemplateView.as_view(template_name="viewLayer/about.html"), name="about"),
+    path("async/", async_page, name="async"),
 
 ]

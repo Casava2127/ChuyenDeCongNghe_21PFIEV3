@@ -18,3 +18,6 @@ http://127.0.0.1:8000/viewLayer/poll/99/ → trả về lỗi Http404
 http://127.0.0.1:8000/viewLayer/hello/ ->  Hello, Django Student!
 
 http://127.0.0.1:8000/viewLayer/old/ → sẽ redirect sang /hello/.
+
+4) Async 
+http://127.0.0.1:8000/viewLayer/async/?utm_source=chatgpt.com - > This is the async page inside viewLayer app!
