@@ -12,3 +12,9 @@ http://127.0.0.1:8000/viewLayer/check/ → trả về Page was found
 http://127.0.0.1:8000/viewLayer/poll/1/ → trả về Poll A
 
 http://127.0.0.1:8000/viewLayer/poll/99/ → trả về lỗi Http404
+
+
+3) render
+http://127.0.0.1:8000/viewLayer/hello/ ->  Hello, Django Student!
+
+http://127.0.0.1:8000/viewLayer/old/ → sẽ redirect sang /hello/.

@@ -1,5 +1,11 @@
 from django.http import HttpResponse, HttpResponseNotFound, Http404
 import datetime
+from django.shortcuts import get_object_or_404
+from .models import Book
+from django.shortcuts import render
+from django.shortcuts import redirect
+
+
 
 def special_case_2003(request):
     return HttpResponse("This is a special case for 2003!")
@@ -51,3 +57,31 @@ def poll_detail(request, poll_id):
         raise Http404("Poll does not exist")
     return HttpResponse(f"<h1>{fake_polls[poll_id]}</h1>")
 
+
+
+
+
+def hello_view(request):
+    return render(
+        request,
+        "viewLayer/hello.html",
+        {"name": "Django Student"},
+        content_type="text/html"
+    )
+
+
+def old_page(request):
+    # Chuyển hướng sang view hello_view
+    return redirect("hello")  
+
+def external_redirect(request):
+    # Chuyển hướng sang một trang ngoài
+    return redirect("https://www.djangoproject.com/")
+
+
+
+
+
+def book_detail(request, book_id):
+    book = get_object_or_404(Book, pk=book_id)
+    return HttpResponse(f"Book title: {book.title}")

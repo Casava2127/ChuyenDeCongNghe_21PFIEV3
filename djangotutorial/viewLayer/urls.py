@@ -23,4 +23,9 @@ urlpatterns = [
     path("time/", views.current_datetime, name="current_datetime"),
     path("check/", views.my_view, name="my_view"),
     path("poll/<int:poll_id>/", views.poll_detail, name="poll_detail"),
+    path("hello/", views.hello_view, name="hello"),
+    path("old/", views.old_page, name="old"),
+    path("django/", views.external_redirect, name="external"),
+    path("book/<int:book_id>/", views.book_detail, name="book_detail"),
+
 ]
