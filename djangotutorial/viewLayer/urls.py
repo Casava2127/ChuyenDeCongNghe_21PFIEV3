@@ -19,4 +19,8 @@ urlpatterns = [
 
     # trang contact
     path("contact/", views.contact),
+
+    path("time/", views.current_datetime, name="current_datetime"),
+    path("check/", views.my_view, name="my_view"),
+    path("poll/<int:poll_id>/", views.poll_detail, name="poll_detail"),
 ]
